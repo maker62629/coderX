@@ -375,4 +375,4 @@ function showHelp() {
 	$('#helpScreen').fadeToggle(150, "linear");
 }
 
-// (removed external hextris.io ad script for codeX)
+// (removed external hextris.io ad script for coderX)

@@ -1,4 +1,4 @@
-// Open-source games hosted on codeX itself (each folder in games/os-* keeps its licence file).
+// Open-source games hosted on coderX itself (each folder in games/os-* keeps its licence file).
 // s: os = open source, gm = GameMonetize embed (test: true = only in the Network Test spot).
 window.CATALOG = [{"id": "os0","t": "2048","c": "Puzzle","d": "Slide numbered tiles and merge them to reach 2048.","u": "games/os-2048/","img": "games/os-2048/cover.jpg","s": "os","lic": "MIT"},
 {"id": "os1","t": "Hextris","c": "Puzzle","d": "Rotate a hexagon to stack falling coloured blocks into matches.","u": "games/os-hextris/","img": "games/os-hextris/cover.jpg","s": "os","lic": "GPL-3.0"},

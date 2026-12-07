@@ -1,4 +1,4 @@
-# codeX formula: AREA - area and perimeter of common shapes
+# coderX formula: AREA - area and perimeter of common shapes
 from math import pi, sqrt
 print("AREA")
 print("1 Circle")

@@ -1,4 +1,4 @@
-# codeX game: RPS (TI-84 Evo / Python)
+# coderX game: RPS (TI-84 Evo / Python)
 # Rock paper scissors. First to 3 wins.
 import random
 NAMES = ["", "ROCK", "PAPER", "SCISSORS"]

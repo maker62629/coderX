@@ -1,4 +1,4 @@
-# codeX game: MAZE (TI-84 Evo / Python)
+# coderX game: MAZE (TI-84 Evo / Python)
 # Arrows move. Get to the green exit. Clear quits.
 import ti_draw as d
 from ti_system import get_key

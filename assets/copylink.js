@@ -1,4 +1,4 @@
-// Footer "copy link" button: copies the codeX home page address
+// Footer "copy link" button: copies the coderX home page address
 (function () {
   const btn = document.getElementById("copyLink");
   if (!btn) return;

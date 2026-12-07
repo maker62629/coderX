@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Play | codeX</title>
+  <title>Play | coderX</title>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css?v=8">
@@ -30,7 +30,7 @@
       titleEl.textContent = "Game not found";
       stage.innerHTML = '<p class="play-missing">&gt; that game isn\'t in the stash. <a href="games.html" style="color:var(--cyan)">go back</a></p>';
     } else {
-      document.title = game.t + " | codeX";
+      document.title = game.t + " | coderX";
       titleEl.textContent = game.t;
       document.getElementById("src").textContent = SOURCES[game.s] + (game.lic ? " · " + game.lic : "");
       start(game);
@@ -53,7 +53,7 @@
           const host = new URL(game.u).host;
           stage.innerHTML = '<div class="play-missing play-blocked">&gt; this game can\'t load on this network.<br>' +
             'its server (<code>' + host + '</code>) didn\'t answer, so your network is probably blocking it.<br>' +
-            'every game outside the Network Test spot is hosted on codeX, so those still work. <a href="games.html" style="color:var(--cyan)">back to the stash</a></div>';
+            'every game outside the Network Test spot is hosted on coderX, so those still work. <a href="games.html" style="color:var(--cyan)">back to the stash</a></div>';
           return;
         }
         stage.innerHTML = "";

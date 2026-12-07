@@ -1,4 +1,4 @@
-# codeX formula: QUAD - quadratic formula
+# coderX formula: QUAD - quadratic formula
 # Solves ax^2 + bx + c = 0
 from math import sqrt
 print("QUADRATIC")
