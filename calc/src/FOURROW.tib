@@ -1,0 +1,143 @@
+ClrHome
+Disp "FOUR IN A ROW","","GET 4 IN A LINE BEFORE","THE CALCULATOR DOES","YOU ARE O, IT IS X","LEFT/RIGHT: PICK COLUMN","ENTER: DROP  CLEAR: QUIT","PRESS ENTER"
+Pause
+{6,7}->dim([A])
+Fill(0,[A])
+{0,1,1,1}->L5
+{1,0,1,~1}->L6
+ClrHome
+Output(1,1,"FOUR IN A ROW")
+For(R,1,6)
+For(C,1,7)
+Output(R+2,3C+2,".")
+End
+End
+4->P
+0->W
+0->N
+0->K
+Repeat W or N=42 or K=45
+0->M
+Repeat M or K=45
+Output(2,3P+2,"V")
+0->K
+Repeat K
+getKey->K
+End
+Output(2,3P+2," ")
+P-(K=24 and P>1)+(K=26 and P<7)->P
+If K=105 and not([A](1,P))
+P->M
+End
+If M
+Then
+For(T,1,2)
+If not(W) and N<42
+Then
+If T=2
+Then
+Output(10,1,"THINKING...")
+0->M
+For(Z,2,1,~1)
+For(C,1,7)
+If not(M)
+Then
+If not([A](1,C))
+Then
+6->R
+While [A](R,C)
+R-1->R
+End
+Z->Q
+Q->[A](R,C)
+0->V
+For(D,1,4)
+1->U
+For(S,~1,1,2)
+R+S*L5(D)->X
+C+S*L6(D)->Y
+1->F
+While F
+If X<1 or X>6 or Y<1 or Y>7
+Then
+0->F
+Else
+If [A](X,Y)=Q
+Then
+U+1->U
+X+S*L5(D)->X
+Y+S*L6(D)->Y
+Else
+0->F
+End
+End
+End
+End
+If U>=4
+1->V
+End
+0->[A](R,C)
+If V
+C->M
+End
+End
+End
+End
+If not(M)
+Then
+Repeat not([A](1,M))
+randInt(1,4)+randInt(0,3)->M
+End
+End
+Output(10,1,"           ")
+End
+M->C
+T->Q
+6->R
+While [A](R,C)
+R-1->R
+End
+Q->[A](R,C)
+Output(R+2,3C+2,sub("OX",Q,1))
+N+1->N
+0->V
+For(D,1,4)
+1->U
+For(S,~1,1,2)
+R+S*L5(D)->X
+C+S*L6(D)->Y
+1->F
+While F
+If X<1 or X>6 or Y<1 or Y>7
+Then
+0->F
+Else
+If [A](X,Y)=Q
+Then
+U+1->U
+X+S*L5(D)->X
+Y+S*L6(D)->Y
+Else
+0->F
+End
+End
+End
+End
+If U>=4
+1->V
+End
+If V
+Q->W
+End
+End
+End
+End
+If W=1
+Output(10,1,"YOU WIN!")
+If W=2
+Output(10,1,"THE CALCULATOR WINS")
+If N=42 and not(W)
+Output(10,1,"IT IS A DRAW")
+If K!=45
+Pause
+ClrHome

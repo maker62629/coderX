@@ -1,0 +1,82 @@
+ClrHome
+Disp "LIGHTS OUT","","TURN EVERY LIGHT OFF","ENTER FLIPS A LIGHT AND","THE 4 NEXT TO IT","ARROWS: MOVE","CLEAR: QUIT","PRESS ENTER"
+Pause
+{5,5}->dim([A])
+0->L
+Repeat L
+Fill(0,[A])
+For(N,1,randInt(5,10))
+randInt(1,5)->R
+randInt(1,5)->C
+1-[A](R,C)->[A](R,C)
+If R>1
+1-[A](R-1,C)->[A](R-1,C)
+If R<5
+1-[A](R+1,C)->[A](R+1,C)
+If C>1
+1-[A](R,C-1)->[A](R,C-1)
+If C<5
+1-[A](R,C+1)->[A](R,C+1)
+End
+0->L
+For(R,1,5)
+For(C,1,5)
+L+[A](R,C)->L
+End
+End
+End
+ClrHome
+Output(1,1,"LIGHTS OUT")
+Output(10,1,"MOVES: 0")
+1->R
+1->C
+0->M
+0->K
+Repeat L=0 or K=45
+For(I,1,5)
+For(J,1,5)
+Output(I+2,3J+5,sub(".O",[A](I,J)+1,1))
+End
+End
+Output(R+2,3C+4,"[")
+Output(R+2,3C+6,"]")
+0->K
+Repeat K=24 or K=25 or K=26 or K=34 or K=105 or K=45
+getKey->K
+End
+Output(R+2,3C+4," ")
+Output(R+2,3C+6," ")
+R-(K=25 and R>1)+(K=34 and R<5)->R
+C-(K=24 and C>1)+(K=26 and C<5)->C
+If K=105
+Then
+1-[A](R,C)->[A](R,C)
+If R>1
+1-[A](R-1,C)->[A](R-1,C)
+If R<5
+1-[A](R+1,C)->[A](R+1,C)
+If C>1
+1-[A](R,C-1)->[A](R,C-1)
+If C<5
+1-[A](R,C+1)->[A](R,C+1)
+M+1->M
+Output(10,8,M)
+0->L
+For(I,1,5)
+For(J,1,5)
+L+[A](I,J)->L
+End
+End
+End
+End
+If L=0
+Then
+For(I,1,5)
+For(J,1,5)
+Output(I+2,3J+5,".")
+End
+End
+Output(1,1,"ALL LIGHTS OFF! YOU WIN")
+Pause
+End
+ClrHome

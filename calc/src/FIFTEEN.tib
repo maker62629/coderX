@@ -1,0 +1,93 @@
+ClrHome
+Disp "FIFTEEN","","SLIDE THE TILES BACK","INTO ORDER, 1 TO 15","ARROWS SLIDE A TILE","INTO THE GAP","CLEAR: QUIT","PRESS ENTER"
+Pause
+16->dim(L1)
+For(I,1,15)
+I->L1(I)
+End
+0->L1(16)
+16->B
+1->W
+Repeat not(W)
+For(N,1,200)
+int((B-1)/4)+1->Y
+B-4Y+4->X
+randInt(1,4)->D
+0->T
+If D=1 and Y>1
+B-4->T
+If D=2 and Y<4
+B+4->T
+If D=3 and X>1
+B-1->T
+If D=4 and X<4
+B+1->T
+If T
+Then
+L1(T)->L1(B)
+0->L1(T)
+T->B
+End
+End
+1->W
+For(I,1,15)
+W and L1(I)=I->W
+End
+End
+ClrHome
+Output(1,1,"FIFTEEN")
+Output(10,1,"MOVES: 0")
+For(I,1,16)
+int((I-1)/4)+1->Y
+I-4Y+4->X
+If L1(I)
+Output(Y+3,4X+5+(L1(I)<10),L1(I))
+End
+0->M
+0->K
+Repeat W or K=45
+0->K
+Repeat K=24 or K=25 or K=26 or K=34 or K=45
+getKey->K
+End
+int((B-1)/4)+1->Y
+B-4Y+4->X
+0->T
+If K=25 and Y<4
+B+4->T
+If K=34 and Y>1
+B-4->T
+If K=24 and X<4
+B+1->T
+If K=26 and X>1
+B-1->T
+If T
+Then
+L1(T)->L1(B)
+0->L1(T)
+For(J,1,2)
+If J=1
+B->I
+If J=2
+T->I
+int((I-1)/4)+1->Y
+I-4Y+4->X
+Output(Y+3,4X+5,"  ")
+If L1(I)
+Output(Y+3,4X+5+(L1(I)<10),L1(I))
+End
+T->B
+M+1->M
+Output(10,8,M)
+1->W
+For(I,1,15)
+W and L1(I)=I->W
+End
+End
+End
+If W
+Then
+Output(1,1,"SOLVED! NICE WORK")
+Pause
+End
+ClrHome

@@ -1,0 +1,35 @@
+ClrHome
+Disp "REACTION TEST","","WAIT FOR GO! THEN PRESS","ANY KEY AS FAST AS YOU","CAN. 5 ROUNDS.","PRESSING TOO SOON COSTS","50 POINTS. LOWER IS BETTER","PRESS ENTER"
+Pause
+0->S
+For(Q,1,5)
+ClrHome
+Output(1,1,"ROUND")
+Output(1,7,Q)
+Output(5,1,"WAIT FOR IT...")
+randInt(150,600)->W
+0->Z
+0->E
+While Z<W and not(E)
+Z+1->Z
+getKey->E
+End
+If E
+Then
+Output(5,1,"TOO SOON! +50  ")
+S+50->S
+Else
+Output(5,1,"GO! GO! GO!    ")
+0->N
+Repeat getKey
+N+1->N
+End
+Output(7,1,"YOUR TIME:")
+Output(7,12,N)
+S+N->S
+End
+For(Z,1,250)
+End
+End
+ClrHome
+Disp "TOTAL SCORE",S,"LOWER IS BETTER"

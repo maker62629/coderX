@@ -1,0 +1,56 @@
+ClrHome
+Disp "CODE BREAKER","","CRACK THE 4 DIGIT CODE","DIGITS ARE 1 TO 6","YOU GET 10 TRIES","R: RIGHT DIGIT AND SPOT","W: RIGHT DIGIT WRONG SPOT","PRESS ENTER"
+Pause
+4->dim(L1)
+4->dim(L2)
+For(I,1,4)
+randInt(1,6)->L1(I)
+End
+0->T
+0->B
+ClrHome
+Disp "TYPE 4 DIGITS, 1 TO 6"
+Repeat B=4 or T=10
+0->V
+Repeat V
+Input "GUESS? ",G
+G->H
+For(I,4,1,~1)
+H-10int(H/10)->L2(I)
+int(H/10)->H
+End
+1->V
+If H or G!=int(G)
+0->V
+For(I,1,4)
+If L2(I)<1 or L2(I)>6
+0->V
+End
+If not(V)
+Disp "USE 4 DIGITS, 1 TO 6"
+End
+T+1->T
+0->B
+For(I,1,4)
+B+(L1(I)=L2(I))->B
+End
+0->W
+For(D,1,6)
+0->X
+0->Y
+For(I,1,4)
+X+(L1(I)=D)->X
+Y+(L2(I)=D)->Y
+End
+W+min(X,Y)->W
+End
+W-B->W
+Disp "      R"+sub("01234",B+1,1)+"  W"+sub("01234",W+1,1)
+End
+sub("123456",L1(1),1)+sub("123456",L1(2),1)+sub("123456",L1(3),1)+sub("123456",L1(4),1)->Str1
+If B=4
+Then
+Disp "YOU CRACKED IT!"
+Else
+Disp "OUT OF TRIES","THE CODE WAS "+Str1
+End

@@ -1,0 +1,82 @@
+ClrHome
+Disp "PIG","","FIRST TO 50 POINTS WINS","ROLL AS MUCH AS YOU LIKE","BUT A 1 LOSES ALL YOUR","POINTS FOR THAT TURN","ENTER: ROLL  2ND: HOLD","PRESS ENTER"
+Pause
+0->Y
+0->C
+0->K
+Repeat Y>=50 or C>=50 or K=45
+ClrHome
+Output(1,1,"PIG  FIRST TO 50")
+Output(2,1,"YOU:")
+Output(2,6,Y)
+Output(2,14,"CPU:")
+Output(2,19,C)
+Output(4,1,"YOUR TURN")
+Output(9,1,"ENTER: ROLL  2ND: HOLD")
+0->T
+0->E
+Repeat E
+Output(5,1,"TURN POINTS:    ")
+Output(5,14,T)
+0->K
+Repeat K=105 or K=21 or K=45
+getKey->K
+End
+If K=45 or K=21
+1->E
+If K=105
+Then
+randInt(1,6)->D
+Output(6,1,"YOU ROLLED A "+sub("123456",D,1))
+If D=1
+Then
+0->T
+1->E
+Output(7,1,"OUCH! TURN OVER")
+Else
+T+D->T
+If Y+T>=50
+1->E
+End
+End
+End
+If K!=45
+Then
+Y+T->Y
+Output(2,6,Y)
+If Y<50
+Then
+Output(9,1,"CPU IS PLAYING...      ")
+0->T
+0->E
+Repeat E
+For(Z,1,150)
+End
+randInt(1,6)->D
+Output(8,1,"CPU ROLLED A "+sub("123456",D,1))
+If D=1
+Then
+0->T
+1->E
+Else
+T+D->T
+If T>=20 or C+T>=50
+1->E
+End
+Output(5,1,"TURN POINTS:    ")
+Output(5,14,T)
+End
+C+T->C
+Output(2,19,C)
+Output(9,1,"PRESS A KEY            ")
+Repeat getKey
+End
+End
+End
+End
+ClrHome
+If Y>=50
+Disp "YOU WIN!"
+If C>=50
+Disp "THE CPU WINS"
+Disp "YOU:",Y,"CPU:",C

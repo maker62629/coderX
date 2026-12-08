@@ -1,0 +1,73 @@
+ClrHome
+Disp "MEMORY MATCH","","FIND ALL 8 PAIRS","ARROWS: MOVE","ENTER: FLIP A CARD","CLEAR: QUIT","PRESS ENTER"
+Pause
+16->dim(L1)
+16->dim(L2)
+Fill(0,L2)
+For(I,1,16)
+int((I+1)/2)->L1(I)
+End
+For(I,16,2,~1)
+randInt(1,I)->J
+L1(I)->Z
+L1(J)->L1(I)
+Z->L1(J)
+End
+ClrHome
+Output(1,1,"MOVES: 0")
+For(R,1,4)
+For(C,1,4)
+Output(2R+1,4C+4,"?")
+End
+End
+1->R
+1->C
+0->A
+0->P
+0->M
+0->K
+Repeat P=8 or K=45
+Output(2R+1,4C+3,"[")
+Output(2R+1,4C+5,"]")
+0->K
+Repeat K
+getKey->K
+End
+Output(2R+1,4C+3," ")
+Output(2R+1,4C+5," ")
+R-(K=25 and R>1)+(K=34 and R<4)->R
+C-(K=24 and C>1)+(K=26 and C<4)->C
+4R+C-4->I
+If K=105 and not(L2(I)) and I!=A
+Then
+Output(2R+1,4C+4,sub("ABCDEFGH",L1(I),1))
+If not(A)
+Then
+I->A
+Else
+M+1->M
+Output(1,8,M)
+If L1(I)=L1(A)
+Then
+1->L2(I)
+1->L2(A)
+P+1->P
+Else
+Output(10,1,"NO MATCH, PRESS A KEY")
+Repeat getKey
+End
+Output(10,1,"                     ")
+Output(2R+1,4C+4,"?")
+int((A-1)/4)+1->Y
+Output(2Y+1,4(A-4Y+4)+4,"?")
+End
+0->A
+End
+End
+End
+If P=8
+Then
+Output(10,1,"ALL PAIRS FOUND!")
+Pause
+End
+ClrHome

@@ -1,0 +1,46 @@
+ClrHome
+Disp "HIGHER OR LOWER","","WILL THE NEXT CARD BE","HIGHER OR LOWER?","UP ARROW: HIGHER","DOWN ARROW: LOWER","ONE WRONG GUESS ENDS IT","PRESS ENTER"
+Pause
+"A 2 3 4 5 6 7 8 9 10J Q K "->Str1
+randInt(1,13)->V
+0->S
+0->G
+0->K
+Repeat G or K=45
+ClrHome
+Output(1,1,"HIGHER OR LOWER")
+Output(3,1,"CARD: "+sub(Str1,2V-1,2))
+Output(6,1,"STREAK:")
+Output(6,9,S)
+Output(9,1,"UP: HIGHER DOWN: LOWER")
+0->K
+Repeat K=25 or K=34 or K=45
+getKey->K
+End
+If K!=45
+Then
+randInt(1,13)->N
+Output(4,1,"NEXT: "+sub(Str1,2N-1,2))
+If N=V
+Output(7,1,"SAME CARD, FREE PASS")
+If (K=25 and N>V) or (K=34 and N<V)
+Then
+S+1->S
+Output(6,9,S)
+Output(7,1,"RIGHT!")
+End
+If (K=25 and N<V) or (K=34 and N>V)
+1->G
+N->V
+For(Z,1,200)
+End
+End
+End
+If G
+Then
+Output(7,1,"WRONG! GAME OVER")
+Output(9,1,"FINAL STREAK:          ")
+Output(9,15,S)
+Pause
+End
+ClrHome

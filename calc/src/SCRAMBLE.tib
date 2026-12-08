@@ -1,0 +1,45 @@
+ClrHome
+Disp "WORD SCRAMBLE","","UNSCRAMBLE 5 WORDS","YOU GET 2 TRIES EACH","PRESS ALPHA BEFORE EACH","LETTER (OR 2ND ALPHA","TO LOCK LETTERS)","PRESS ENTER"
+Pause
+"PLANETGUITARORANGEPENCILSCHOOLRABBITCASTLEDRAGONJUNGLEROCKETWINTERPUZZLECANDLEFLOWERMONKEYSILVERBUTTONGARDENTURTLEWIZARDPIRATECOOKIEHAMMERISLANDBRIDGE"->Str0
+6->dim(L1)
+0->S
+For(Q,1,5)
+ClrHome
+randInt(1,25)->W
+sub(Str0,6W-5,6)->Str1
+Str1->Str2
+While Str2=Str1
+For(I,1,6)
+I->L1(I)
+End
+For(I,6,2,~1)
+randInt(1,I)->J
+L1(I)->Z
+L1(J)->L1(I)
+Z->L1(J)
+End
+sub(Str1,L1(1),1)+sub(Str1,L1(2),1)+sub(Str1,L1(3),1)+sub(Str1,L1(4),1)+sub(Str1,L1(5),1)+sub(Str1,L1(6),1)->Str2
+End
+Disp "WORD "+sub("12345",Q,1)+" OF 5","",Str2,""
+0->G
+For(T,1,2)
+If not(G)
+Then
+Input "GUESS? ",Str3
+If Str3=Str1
+Then
+1->G
+S+1->S
+Disp "CORRECT!"
+Else
+Disp "NOPE"
+End
+End
+End
+If not(G)
+Disp "IT WAS "+Str1
+Pause
+End
+ClrHome
+Disp "YOU GOT",S,"OUT OF 5"

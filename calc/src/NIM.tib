@@ -1,0 +1,52 @@
+ClrHome
+Disp "NIM","","TAKE 1, 2 OR 3 STICKS","YOU AND THE CALCULATOR","TAKE TURNS","WHOEVER TAKES THE LAST","STICK LOSES","PRESS ENTER"
+Pause
+"IIIIIIIIIIIIIIIIIIIIIIIII"->Str1
+randInt(15,25)->N
+0->L
+0->K
+Repeat N=0 or K=45
+ClrHome
+Output(1,1,"NIM   STICKS LEFT:")
+Output(1,20,N)
+Output(3,1,sub(Str1,1,N))
+Output(5,1,"YOUR TURN")
+Output(6,1,"PRESS 1, 2 OR 3")
+0->K
+0->T
+Repeat (T>=1 and T<=min(3,N)) or K=45
+getKey->K
+(K=92)+2(K=93)+3(K=94)->T
+End
+If K!=45
+Then
+N-T->N
+Output(3,1,"                         ")
+If N
+Output(3,1,sub(Str1,1,N))
+Output(5,1,"YOU TOOK          ")
+Output(5,10,T)
+If N=0
+Then
+1->L
+Else
+N-1-4int((N-1)/4)->T
+If T=0
+randInt(1,min(3,N))->T
+N-T->N
+For(Z,1,150)
+End
+Output(6,1,"CPU TOOK          ")
+Output(6,10,T)
+If N=0
+2->L
+For(Z,1,200)
+End
+End
+End
+End
+ClrHome
+If L=1
+Disp "YOU TOOK THE LAST STICK","THE CALCULATOR WINS"
+If L=2
+Disp "THE CALCULATOR TOOK THE","LAST STICK. YOU WIN!"
