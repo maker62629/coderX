@@ -272,13 +272,15 @@ body.play::after { display: none; }
 .tile-size .section-label { margin: 0 6px 0 0; }
 .tile-size .chip { padding: 4px 12px; min-width: 40px; }
 .grid.tiles { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(var(--tile, 140px), 100%), 1fr)); }
+/* Phones: shrink tiles so more than one fits per row */
+@media (max-width: 600px) { .grid.tiles { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--tile, 200px) * 0.6), 100%), 1fr)); } }
 .tile {
-  position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: block;
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; display: block;
   border-radius: var(--radius); border: 1px solid var(--line);
   background: radial-gradient(circle at 50% 40%, #2bc4ff44, #000 75%);
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease, filter 0.25s ease; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; transition: transform 0.25s ease, filter 0.25s ease; }
 .tile:hover, .tile:focus-visible { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 0 18px var(--cyan-glow); outline: none; }
 .tile:hover img, .tile:focus-visible img { transform: scale(1.06); filter: brightness(0.55); }
 .tile-name {
@@ -297,7 +299,7 @@ body.play::after { display: none; }
   .tile-name small { display: none; }
 }
 .tile-badge {
-  position: absolute; top: 6px; left: 6px; z-index: 1;
+  position: absolute; top: 6px; right: 6px; z-index: 1;
   font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1px;
   background: rgba(0, 0, 0, 0.75); border-radius: 4px; padding: 1px 6px;
 }

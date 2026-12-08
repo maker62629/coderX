@@ -6,7 +6,7 @@
   <title>Games | coderX</title>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
   <canvas id="rain"></canvas>
@@ -193,10 +193,10 @@
       filtersEl.appendChild(chip);
     });
 
-    // Square tiles: the gameplay picture fills the tile, the name shows on hover
+    // Wide tiles (16:10, the same shape as the game pictures): the picture fills the tile, the name shows on hover
     // (on phones, which can't hover, the name is always shown along the bottom).
     // Tile size buttons: smaller tiles fit more games on screen. Remembered per browser.
-    const SIZES = [["S", 96], ["M", 140], ["L", 190], ["XL", 260]];
+    const SIZES = [["S", 150], ["M", 200], ["L", 260], ["XL", 340]];
     const sizeEl = document.getElementById("tileSize");
     let tileSize = "M";
     try { const saved = localStorage.getItem("codex-tile-size"); if (SIZES.some(z => z[0] === saved)) tileSize = saved; } catch (e) {}
