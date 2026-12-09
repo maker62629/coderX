@@ -6,7 +6,7 @@
   <title>Games | coderX</title>
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/style.css?v=9">
+  <link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
   <canvas id="rain"></canvas>
@@ -35,6 +35,7 @@
         <span class="section-label">// tile size</span>
       </div>
       <div class="grid tiles" id="grid"></div>
+      <p class="stash-note">// all games made by the developer</p>
     </section>
   </main>
 
@@ -64,7 +65,6 @@
     <button type="button" class="copy-link" id="copyLink">copy link</button>
   </footer>
 
-  <script src="assets/catalog.js?v=7"></script>
   <script>
     // =====================================================
     //  YOUR GAMES LIST
@@ -72,6 +72,9 @@
     //   1. Make a folder inside "games" (e.g. games/my-game)
     //   2. Put that game's index.html inside it
     //   3. Add one entry below with the same folder name
+    //  "category" = which chip it shows under (Racing, Action, Adventure,
+    //    Strategy, Idle & Tycoon, Arcade, or a new name for a new chip)
+    //  "genre" = the small label on the tile
     //  Optional: "image" = path to a picture, e.g. "games/my-game/cover.png"
     //  Set "soon: true" to show a game as an incoming shipment
     // =====================================================
@@ -79,6 +82,7 @@
       {
         title: "Nitro Quarry",
         folder: "nitro-quarry",
+        category: "Racing",
         genre: "Racing",
         image: "games/nitro-quarry/cover.jpg",
         description: "Stunt bike trials: 200 tracks across 10 zones. Flip, dodge saws and lasers, beat 3-star times."
@@ -86,6 +90,7 @@
       {
         title: "Powder Dash",
         folder: "powder-dash",
+        category: "Racing",
         genre: "Racing",
         image: "games/powder-dash/cover.jpg",
         description: "3D downhill ski and snowboard racer. Four slopes, gates and jumps, race the bots."
@@ -93,6 +98,7 @@
       {
         title: "Yolk Brawl",
         folder: "yolk-brawl",
+        category: "Action",
         genre: "Shooter",
         image: "games/yolk-brawl/cover.jpg",
         description: "First-person egg arena shooter with four loadouts, grenades and bots on a farmyard map."
@@ -100,6 +106,7 @@
       {
         title: "Tiny Fishing",
         folder: "tiny-fishing",
+        category: "Idle & Tycoon",
         genre: "Idle",
         image: "games/tiny-fishing/cover.jpg",
         description: "Cast deep, reel in fish on the way up, and upgrade your line, hooks and earnings."
@@ -107,6 +114,7 @@
       {
         title: "Garage Kings",
         folder: "garage-kings",
+        category: "Racing",
         genre: "Racing",
         image: "games/garage-kings/cover.jpg",
         description: "Start with a tired old car, fix customers' rides, bolt on upgrades and race up to X class."
@@ -114,6 +122,7 @@
       {
         title: "Blockhaven",
         folder: "blockhaven",
+        category: "Adventure",
         genre: "Sandbox",
         image: "games/blockhaven/cover.jpg",
         description: "Dig down, build up and survive the night in an endless block world."
@@ -121,6 +130,7 @@
       {
         title: "The Deep Earth Corporate Bunker",
         folder: "deep-earth-bunker",
+        category: "Idle & Tycoon",
         genre: "Idle",
         image: "games/deep-earth-bunker/cover.jpg",
         description: "A lone maintenance worker digs down to the centre of the planet and beyond."
@@ -128,6 +138,7 @@
       {
         title: "Donut Clicker",
         folder: "donut-clicker",
+        category: "Idle & Tycoon",
         genre: "Clicker",
         image: "games/donut-clicker/cover.jpg",
         description: "Click donuts, buy upgrades, hire chefs, and build a donut empire."
@@ -135,6 +146,7 @@
       {
         title: "F1 2026 Poly Edition",
         folder: "f1-poly",
+        category: "Racing",
         genre: "Racing",
         image: "games/f1-poly/cover.jpg",
         description: "Low-poly 3D Formula racing. Pick a team, set your laps and chase lap records on every track."
@@ -142,6 +154,7 @@
       {
         title: "Trade Theory",
         folder: "trade-theory",
+        category: "Idle & Tycoon",
         genre: "Simulator",
         image: "games/trade-theory/cover.jpg",
         description: "Stock market trading game with live charts, indicators and rival AI traders. All companies are fictional."
@@ -149,6 +162,7 @@
       {
         title: "Jackpot Arcade",
         folder: "jackpot-arcade",
+        category: "Arcade",
         genre: "Casino",
         image: "games/jackpot-arcade/cover.jpg",
         description: "Play-money casino arcade: Crash, Mines, Plinko, Blackjack, Tower, Chicken and more. No real money."
@@ -156,6 +170,7 @@
       {
         title: "Ghost Protocol",
         folder: "ghost-protocol",
+        category: "Action",
         genre: "Stealth",
         image: "games/ghost-protocol/cover.jpg",
         description: "Top-down heist game. Sneak past guards and cameras, use gadgets, crack vaults across 15 jobs."
@@ -163,6 +178,7 @@
       {
         title: "Circuit Siege",
         folder: "circuit-siege",
+        category: "Strategy",
         genre: "Strategy",
         image: "games/circuit-siege/cover.jpg",
         description: "Tower defense on a circuit board. Build turrets beside the trace and stop viruses reaching your CPU core."
@@ -170,6 +186,7 @@
       {
         title: "Overclocked",
         folder: "overclocked",
+        category: "Action",
         genre: "Action",
         image: "games/overclocked/cover.jpg",
         description: "Survive waves of rogue code as a little robot. Weapons fire on their own; grab shards and level up."
@@ -177,6 +194,7 @@
       {
         title: "Contraband Empire",
         folder: "contraband-empire",
+        category: "Idle & Tycoon",
         genre: "Simulator",
         image: "games/contraband-empire/cover.jpg",
         description: "Trading tycoon: buy low, sell high across six districts and grow from a backpack to an empire. All goods are fictional."
@@ -184,6 +202,7 @@
       {
         title: "Cipher Deck",
         folder: "cipher-deck",
+        category: "Strategy",
         genre: "Card",
         image: "games/cipher-deck/cover.jpg",
         description: "Roguelike deckbuilder. Hack your way up a branching map, play cards, collect implants and beat the bosses."
@@ -191,6 +210,7 @@
       {
         title: "Pulse Runner",
         folder: "pulse-runner",
+        category: "Arcade",
         genre: "Rhythm",
         image: "games/pulse-runner/cover.jpg",
         description: "Neon rhythm game. Hit D F J K as notes cross the line across synthwave tracks and four difficulties."
@@ -198,6 +218,7 @@
       {
         title: "Flipside Courier",
         folder: "flipside-courier",
+        category: "Action",
         genre: "Platformer",
         image: "games/flipside-courier/cover.jpg",
         description: "Gravity-flipping platformer. Carry the package to the exit, collect hidden chips, and build your own levels."
@@ -205,6 +226,7 @@
       {
         title: "Skyline Drone",
         folder: "skyline-drone",
+        category: "Adventure",
         genre: "3D",
         image: "games/skyline-drone/cover.jpg",
         description: "Fly a delivery drone through a 3D neon city. Take jobs, race through rings, and upgrade your drone."
@@ -212,6 +234,7 @@
       {
         title: "Scrapforge Arena",
         folder: "scrapforge-arena",
+        category: "Strategy",
         genre: "Strategy",
         image: "games/scrapforge-arena/cover.jpg",
         description: "Build a battle bot from scrap, then watch it fight in the arena. League, garage, shop and 2-player duels."
@@ -219,6 +242,7 @@
       {
         title: "Vault Pinball",
         folder: "vault-pinball",
+        category: "Arcade",
         genre: "Arcade",
         image: "games/vault-pinball/cover.jpg",
         description: "Neon pinball with three tables, missions, multiball locks and high scores."
@@ -226,6 +250,7 @@
       {
         title: "Firewall Tactics",
         folder: "firewall-tactics",
+        category: "Strategy",
         genre: "Strategy",
         image: "games/firewall-tactics/cover.jpg",
         description: "Turn-based squad tactics. Lead your squad through story missions on a grid, one move at a time."
@@ -233,6 +258,7 @@
       {
         title: "Neon Putt",
         folder: "neon-putt",
+        category: "Arcade",
         genre: "Sports",
         image: "games/neon-putt/cover.jpg",
         description: "3D mini golf on rooftop courses. Drag to putt, play the daily hole and unlock balls in the locker."
@@ -240,15 +266,7 @@
     ];
 
     // ----- You don't need to edit below this line -----
-    // Every game above shows in the gold "Made by the Developer" category.
-    // The big catalog (embedded + open-source games) lives in assets/catalog.js.
-    const DEV = "Made by the Developer";
-    const ALL = window.CATALOG || [];
-    // Test games (third-party embeds) only show in their own "Network Test" spot
-    const CATALOG = ALL.filter(g => !g.test);
-    const TESTS = ALL.filter(g => g.test);
-    const TEST = "Network Test";
-    const SOURCES = { gm: "via GameMonetize", os: "open source" };
+    // Every game in the stash is made by the developer. Categories come from each game's "category".
     const grid = document.getElementById("grid");
     const filtersEl = document.getElementById("filters");
     const searchEl = document.getElementById("search");
@@ -256,19 +274,17 @@
 
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    // Chips: gold developer chip first, then All, then catalog categories by size
+    // Chips: All first, then categories, biggest first
     const counts = {};
-    CATALOG.forEach(g => counts[g.c] = (counts[g.c] || 0) + 1);
+    GAMES.forEach(g => counts[g.category] = (counts[g.category] || 0) + 1);
     const chips = [
-      { name: DEV, n: GAMES.length, gold: true },
-      { name: "All", n: GAMES.length + CATALOG.length },
-      ...Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })),
-      ...(TESTS.length ? [{ name: TEST, n: TESTS.length, test: true }] : [])
+      { name: "All", n: GAMES.length },
+      ...Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name, n]) => ({ name, n }))
     ];
     chips.forEach(c => {
       const chip = document.createElement("button");
-      chip.className = "chip" + (c.gold ? " gold" : "") + (c.test ? " test" : "") + (c.name === activeGenre ? " active" : "");
-      chip.innerHTML = (c.gold ? "★ " : c.test ? "⚠ " : "") + esc(c.name) + "<small>" + c.n + "</small>";
+      chip.className = "chip" + (c.name === activeGenre ? " active" : "");
+      chip.innerHTML = esc(c.name) + "<small>" + c.n + "</small>";
       chip.addEventListener("click", () => {
         activeGenre = c.name;
         document.querySelectorAll(".chip").forEach(x => x.classList.toggle("active", x === chip));
@@ -314,47 +330,40 @@
       return el;
     }
 
-    function devCard(g) {
-      return tile("dev", "games/" + g.folder + "/", g.image, g.title, "★", g.genre);
+    function gameCard(g) {
+      return tile("", "games/" + g.folder + "/", g.image, g.title, "", g.genre);
     }
 
-    function catalogCard(g) {
-      return tile(g.test ? "test" : "", "play.html?g=" + encodeURIComponent(g.id), g.img, g.t, g.test ? "⚠ TEST" : "", g.c);
-    }
-
-    function head(text, label, gold) {
+    function head(text, label) {
       const h = document.createElement("div");
-      h.className = "grid-head" + (gold ? " gold" : "");
+      h.className = "grid-head";
       h.innerHTML = `<h3>${esc(text)}</h3><span class="section-label">${esc(label)}</span>`;
       return h;
     }
 
+    // Category order on the All view: same as the chips
+    const ORDER = chips.slice(1).map(c => c.name);
+
     function render() {
       const q = searchEl.value.trim().toLowerCase();
-      const showDev = activeGenre === "All" || activeGenre === DEV;
-      const dev = showDev ? GAMES.filter(g => (g.title + " " + g.genre + " " + g.description).toLowerCase().includes(q)) : [];
-      const tests = (activeGenre === "All" || activeGenre === TEST) ? TESTS.filter(g => (g.t + " " + g.d).toLowerCase().includes(q)) : [];
-      const cat = (activeGenre === DEV || activeGenre === TEST) ? [] : CATALOG.filter(g =>
-        (activeGenre === "All" || g.c === activeGenre) &&
-        (g.t + " " + g.c + " " + g.d).toLowerCase().includes(q)
+      const games = GAMES.filter(g =>
+        (activeGenre === "All" || g.category === activeGenre) &&
+        (g.title + " " + g.category + " " + g.genre + " " + g.description).toLowerCase().includes(q)
       );
       grid.innerHTML = "";
       const frag = document.createDocumentFragment();
-      if (dev.length) {
-        if (activeGenre === "All") frag.appendChild(head("★ " + DEV, "// " + dev.length + " originals", true));
-        dev.forEach(g => frag.appendChild(devCard(g)));
+      if (activeGenre === "All") {
+        // All view: one heading per category
+        ORDER.forEach(name => {
+          const list = games.filter(g => g.category === name);
+          if (!list.length) return;
+          frag.appendChild(head(name, "// " + list.length + (list.length === 1 ? " game" : " games")));
+          list.forEach(g => frag.appendChild(gameCard(g)));
+        });
+      } else {
+        games.forEach(g => frag.appendChild(gameCard(g)));
       }
-      if (cat.length) {
-        if (activeGenre === "All") frag.appendChild(head("The Catalog", "// " + cat.length + " games"));
-        cat.forEach(g => frag.appendChild(catalogCard(g)));
-      }
-      if (tests.length) {
-        const th = head("⚠ " + TEST, "// these games load from another site. if your network blocks it, they show a note instead");
-        th.classList.add("test");
-        frag.appendChild(th);
-        tests.forEach(g => frag.appendChild(catalogCard(g)));
-      }
-      if (!dev.length && !cat.length && !tests.length) {
+      if (!games.length) {
         const p = document.createElement("p");
         p.className = "empty";
         p.innerHTML = "&gt; nothing in stock matching that. try again.";
